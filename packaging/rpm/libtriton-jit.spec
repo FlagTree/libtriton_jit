@@ -11,8 +11,8 @@
 %global __requires_exclude ^(libcuda[.]so[.]1[(][)]|libcudart[.]so[.][0-9]+[(](libcudart[.]so[.][0-9]+)?[)]|(libtorch(_cpu|_cuda|_python)?|libc10(_cuda)?)[.]so[(][)])[(]64bit[)]$
 
 Name:           libtriton-jit-%{vendor_flavor}
-Version:        0.1.0
-Release:        4%{?dist}
+Version:        0.2.0
+Release:        1%{?dist}
 Summary:        Triton JIT runtime library
 
 License:        MIT
@@ -98,6 +98,14 @@ find %{buildroot}%{_libdir} -name "*.so*" -type f -exec patchelf --remove-rpath 
 %{_libdir}/cmake/TritonJIT/
 
 %changelog
+* Mon Dec 29 2026 The FlagOS Contributors <contact@flagos.io> - 0.2.0-1
+- Bump version to 0.2.0 for release
+- Native Debian builds for Ubuntu 22.04 and 24.04 (PR #74)
+- RPM builds for Fedora and openEuler (PR #72)
+- Resolve the kernel script directory under the Debian multiarch layout
+- Multi-backend packaging (vendor-parameterised packaging files)
+- Relax the nlohmann_json floor to 3.10.5
+
 * Thu Sep 24 2026 The FlagOS Contributors <contact@flagos.io> - 0.1.0-4
 - Resolve the kernel script directory under the Debian multiarch layout (multi-level probe, TRITON_JIT_SCRIPT_DIR override)
 - Multi-backend packaging (vendor-parameterised packaging files)
