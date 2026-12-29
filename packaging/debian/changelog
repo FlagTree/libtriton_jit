@@ -1,3 +1,15 @@
+libtriton-jit (0.2.0-1) unstable; urgency=medium
+
+  * Bump version to 0.2.0 for release.
+  * Native Debian builds for Ubuntu 22.04 and 24.04 (PR #74).
+  * RPM builds for Fedora and openEuler (PR #72).
+  * Resolve the kernel script directory under the Debian multiarch
+    layout (multi-level probe + TRITON_JIT_SCRIPT_DIR override).
+  * Multi-backend packaging (vendor-parameterised control/rules).
+  * Relax the nlohmann_json floor to 3.10.5.
+
+ -- The FlagOS Contributors <contact@flagos.io>  Mon, 29 Dec 2026 12:00:00 +0900
+
 libtriton-jit (0.1.0-4) unstable; urgency=medium
 
   * Resolve the kernel script directory under the Debian multiarch install
